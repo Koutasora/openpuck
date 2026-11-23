@@ -4,13 +4,13 @@
 W trybach PS3 i OG Xbox wybrany spust steruje siłą nacisku wybranego przycisku (np. □ w MGS2: lekko celowanie, do końca strzał), włączane i wyłączane w opcjach osobno dla każdego z tych dwóch trybów. Kliknięcie spustu nie daje 255 przed końcem ruchu.
 
 ## Kryteria zamknięcia
-- [ ] Zmierzone na sprzęcie i zapisane w Decyzjach: wartość spustu w pełnym wciśnięciu i w chwili kliknięcia.
+- [ ] Zmierzone na sprzęcie i zapisane w Decyzjach: wartość spustu w pełnym wciśnięciu i w chwili kliknięcia. Pominięte (decyzja użytkownika 2026-11-23: dalszych zmian nie będzie).
 - [ ] Ustawienie osobno dla trybu PS3 i OG Xbox: włączone/wyłączone, spust (LT/RT), przycisk docelowy; zapisane w pucku, stary `cfg.bin` dalej się wczytuje (domyślnie wyłączone).
 - [ ] Przy włączonym ustawieniu spust daje płynny nacisk 0-255 przycisku docelowego, bit cyfrowy powyżej progu, spust przestaje działać jako L2/R2; fizyczny przycisk dalej daje 255.
 - [ ] Kliknięcie spustu nie wymusza 255 przed końcem ruchu (nowe źródło nacisku; OG Xbox L/R według pomiaru).
 - [x] Strona: przełącznik i wybory w opcjach trybów PS3 i OG Xbox; protokół statusu 28.
 - [x] Testy automatyczne przechodzą: test logiki nacisku, `tests/binds`, `tests/sounds`, `tests/sounds-web` (Playwright), build firmware, clang-format i lint.
-- [ ] Test użytkownika na sprzęcie (główny PC).
+- [x] Test użytkownika na sprzęcie (główny PC).
 - [x] `docs/PROTOCOL.md`, README i CHECKLISTA zaktualizowane.
 
 ## Plan
@@ -35,6 +35,8 @@ W trybach PS3 i OG Xbox wybrany spust steruje siłą nacisku wybranego przycisku
 - Strona: przy "Triggers L / R" w Live dopisywane "(L click)" / "(R click)" z bitów raw L2/R2 (do pomiaru wartości przy kliknięciu); kopia zapasowa ma klucz `pressure`, przywracana tylko na puck z protokołem 28.
 - Wydania (użytkownik 2026-11-23): 1.0.0 zostaje Latest i nietknięte; dodatkowe wydania jako pre-release do przełączania na liście "Update from a release": 1.0.4 (main po etapie 03, utworzone 2026-11-23) i 1.0.5 z naciskiem po scaleniu PR etapu 04 (`gh release create --prerelease --latest=false`).
 - Scalenie do main tworzy tylko tag (tag pushowany przez GITHUB_TOKEN nie uruchamia budowania), więc wydanie z .uf2 powstaje dopiero po `gh release create`; 1.0.0 to stan po etapie 02, bez 4 głosów, dlatego punkt odniesienia do testu to 1.0.4.
+- Test użytkownika (główny PC, 1.0.5): nacisk analogowy działa tylko na spustach, przyciski nie reagują na nacisk; użytkownik uznał to za ograniczenie sprzętu, dalszych zmian w etapie nie będzie (bez pomiaru spustu, wymuszanie 255 przy kliknięciu w OG Xbox i próg 10 bez zmian).
+- Wydanie główne (użytkownik 2026-11-23): 1.0.4 ustawione jako Latest (bez pre-release, opis bez dopisku o wersji testowej); 1.0.0 zwykłe wydanie, 1.0.5 dalej pre-release; kod nacisku zostaje w main (domyślnie wyłączony).
 
 ## Podsumowanie
 (wypełnia /etap-zamknij)
